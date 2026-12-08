@@ -113,7 +113,7 @@
               output = {
                 # niri: DP-1 1920x1080, VRR (on-demand=false => sempre), focus-at-startup
                 "DP-1" = {
-                  mode = "1920x1080";
+                  mode = "highest_refresh";
                   vrr = "always";
                   focus_at_startup = true;
                   position = [
