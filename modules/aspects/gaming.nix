@@ -1,4 +1,4 @@
-{ den, ... }: {
+{ den, inputs, ... }: {
   den.aspects.gaming = {
     includes = [ den.aspects.zram ];
 
@@ -6,10 +6,14 @@
       {
         pkgs,
         lib,
+        config,
         self',
         ...
       }:
       {
+        imports = [
+          (inputs.chaotic.nixosModules.default or { })
+        ];
         boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_xanmod;
 
         zramSwap.memoryPercent = 75;
@@ -64,16 +68,44 @@
           };
         };
 
+        chaotic.cachyos-eac.enable = true;
+
+        # Sign the freshly-installed kernels with our sbctl keys so they boot
+        # under Secure Boot. The CachyOS EAC kernel is already signed by
+        # CachyOS and must NOT be re-signed (EAC rejects a second signature),
+        # so it is skipped here.
+        boot.loader.systemd-boot.extraInstallCommands = ''
+          for kernel in "${config.boot.loader.efi.efiSysMountPoint}"/EFI/nixos/*-bzImage.efi; do
+            [ -e "$kernel" ] || continue
+            case "$kernel" in
+              *cachyos-eac*) continue ;;
+            esac
+            ${pkgs.sbctl}/bin/sbctl sign "$kernel" >/dev/null 2>&1 || true
+          done
+        '';
+
+        specialisation.eac.configuration = {
+          # Override the parent's `boot.kernelPackages` (xanmod, set via
+          # mkDefault) so this specialisation uses the CachyOS EAC kernel.
+          boot.kernelPackages = pkgs.linuxPackages_cachyos-eac-bin;
+          # These desktop services pull in out-of-tree kernel modules
+          # (v4l2loopback, ddcci-driver) that can't be built against the
+          # prebuilt CachyOS EAC kernel, so disable them in this specialisation.
+          programs.droidcam.enable = lib.mkForce false;
+          services.ddccontrol.enable = lib.mkForce false;
+        };
+
         environment.systemPackages = with pkgs; [
+          sbctl
           lsfg-vk
           lsfg-vk-ui
           vkbasalt
           vkbasalt-cli
+          heroic
           cemu
           prismlauncher
           mangohud
           goverlay
-          heroic
         ];
       };
   };

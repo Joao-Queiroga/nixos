@@ -1,7 +1,7 @@
-{inputs, ...}: {
+{ inputs, ... }: {
   imports = [
-    (inputs.flake-file.flakeModules.dendritic or {})
-    (inputs.den.flakeModules.dendritic or {})
+    (inputs.flake-file.flakeModules.dendritic or { })
+    (inputs.den.flakeModules.dendritic or { })
     inputs.wrapper-modules.flakeModules.wrappers
   ];
 
@@ -15,5 +15,6 @@
     wrapper-modules.inputs.nixpkgs.follows = "nixpkgs";
     disko.url = "github:nix-community/disko/latest";
     disko.inputs.nixpkgs.follows = "nixpkgs";
+    chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
   };
 }

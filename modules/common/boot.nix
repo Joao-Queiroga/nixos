@@ -2,20 +2,10 @@
   den.aspects.boot.nixos = {
     boot = {
       loader = {
-        grub = {
-          enable = true;
-          device = "nodev";
-          efiSupport = true;
-          timeoutStyle = "hidden";
-          mirroredBoots = [
-            {
-              devices = [ "nodev" ];
-              path = "/boot";
-              efiSysMountPoint = "/boot/efi";
-              efiBootloaderId = "NixOS";
-            }
-          ];
-        };
+        # systemd-boot is the boot manager for all hosts. On hosts that enable
+        # `chaotic.cachyos-eac`, the CachyOS-signed systemd-boot replaces the
+        # stock one via `systemd.package` (set by that module).
+        systemd-boot.enable = true;
         efi = {
           canTouchEfiVariables = true;
           efiSysMountPoint = "/boot/efi";

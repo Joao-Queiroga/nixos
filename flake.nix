@@ -21,6 +21,7 @@
       url = "github:yokoffing/Betterfox";
       flake = false;
     };
+    chaotic.url = "github:chaotic-cx/nyx/nyxpkgs-unstable";
     den.url = "github:denful/den";
     determinate.url = "https://flakehub.com/f/DeterminateSystems/nix-src/*";
     disko = {
