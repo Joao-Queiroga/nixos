@@ -1,4 +1,4 @@
-{ den, ... }: {
+{
   den.aspects.env-vars.homeManager = { config, ... }: {
     home.sessionPath = [
       "${config.home.sessionVariables.CARGO_HOME}/bin"
