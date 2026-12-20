@@ -6,6 +6,8 @@
       den.aspects.umbriel
       den.aspects.common
       den.aspects.gaming
+      den.aspects.vpn
+      den.aspects.comma
     ];
   };
   den.aspects.tux-hardware.nixos =
