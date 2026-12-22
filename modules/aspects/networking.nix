@@ -3,7 +3,6 @@
     networking.networkmanager = {
       enable = true;
     };
-    networking.firewall.checkReversePath = false;
     services.chrony = {
       enable = true;
       servers = [
